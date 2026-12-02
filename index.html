@@ -1345,10 +1345,11 @@ function gateUnauthenticated(){
   if(!localStorage.getItem('has_seen_trainer')&&window._openTrainer){
     setTimeout(window._openTrainer,300);
   }else{
-    if(window._showMandatoryAuth) window._showMandatoryAuth();
+    enterApp();
   }
 }
 
+window._gateUnauthenticated=()=>gateUnauthenticated();
 window._onDataReady=async function(){
   await _authInitPromise;
   if(currentUser){enterApp();}
@@ -1524,7 +1525,8 @@ supabase.auth.onAuthStateChange(async(event,session)=>{
 
   function closeTrainer(){
     overlay.classList.remove('active');
-    if(window._showMandatoryAuth) window._showMandatoryAuth();
+    localStorage.setItem('has_seen_trainer','true');
+    if(window._gateUnauthenticated) window._gateUnauthenticated();
   }
 
   nextBtn.onclick=()=>{
